@@ -30,35 +30,35 @@ nhdgdb &lt;- paste(&quot;D:/geodata/hydrography/NHDH_&quot;, state, &quot;.gdb&q
 # Generater raster names
 dem10 &lt;- paste(sdat.p, &quot;ned10m_&quot;, office.l, &quot;.sgrd&quot;, sep=&quot;&quot;)
 dem30 &lt;- paste(sdat.p, &quot;ned30m_&quot;, office.l, &quot;.sgrd&quot;, sep=&quot;&quot;)
-radiusD &lt;- 2
-radiusV &lt;- round(1000/30/2-1, 0)
+radiusD &lt;- 2 # radius of cells parameter
+radiusV &lt;- round(1000/30/2-1, 0) # radius of variance parameter
 
-res10 &lt;- paste(strsplit(dem10, &quot;.sgrd&quot;), sep=&quot;&quot;)
-res30 &lt;- paste(strsplit(dem30, &quot;.sgrd&quot;), sep=&quot;&quot;)
+res10 &lt;- paste0(strsplit(dem10, &quot;.sgrd&quot;))
+res30 &lt;- paste0(strsplit(dem30, &quot;.sgrd&quot;))
 g10 &lt;- list(
-  slopeR=paste(res10, &quot;_slopeR&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  slope=paste(res10, &quot;_slope&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  slopeD=paste(res10, &quot;_slopeD&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  aspect=paste(res10, &quot;_aspect&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  cupro=paste(res10, &quot;_cupro&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  cucon=paste(res10, &quot;_cucon&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  cutan=paste(res10, &quot;_cutan&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  cumax=paste(res10, &quot;_cumax&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  cumin=paste(res10, &quot;_cumin&quot;, 1+2*radiusD, sep=&quot;&quot;)
+  slopeR=paste0(res10, &quot;_slopeR&quot;, 1+2*radiusD),
+  slope=paste0(res10, &quot;_slope&quot;, 1+2*radiusD),
+  slopeD=paste0(res10, &quot;_slopeD&quot;, 1+2*radiusD),
+  aspect=paste0(res10, &quot;_aspect&quot;, 1+2*radiusD),
+  cupro=paste0(res10, &quot;_cupro&quot;, 1+2*radiusD),
+  cucon=paste0(res10, &quot;_cucon&quot;, 1+2*radiusD),
+  cutan=paste0(res10, &quot;_cutan&quot;, 1+2*radiusD),
+  cumax=paste0(res10, &quot;_cumax&quot;, 1+2*radiusD),
+  cumin=paste0(res10, &quot;_cumin&quot;, 1+2*radiusD)
   )
 g30 &lt;- list(
-  elev=paste(res30, &quot;_elev&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  slope=paste(res30, &quot;_slope&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  slopeR=paste(res30, &quot;_slopeR&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  slopeD=paste(res30, &quot;_sloped&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  aspect=paste(res30, &quot;_aspect&quot;, 1+2*radiusD, sep=&quot;&quot;),
-  valleys=paste(res30, &quot;_mvalleys&quot;, sep=&quot;&quot;),
-  summits=paste(res30, &quot;_summits&quot;, sep=&quot;&quot;),
-  carea=paste(res30, &quot;_carea&quot;, sep=&quot;&quot;),
-  cheight=paste(res30, &quot;_cheight&quot;, sep=&quot;&quot;),
-  wetness=paste(res30, &quot;_wetness&quot;, sep=&quot;&quot;),
-  strahler=paste(res30, &quot;_strahler&quot;, sep=&quot;&quot;),
-  z2stream=paste(res30, &quot;_z2stream&quot;, sep=&quot;&quot;)
+  elev=paste0(res30, &quot;_elev&quot;, 1+2*radiusD),
+  slope=paste0(res30, &quot;_slope&quot;, 1+2*radiusD),
+  slopeR=paste0(res30, &quot;_slopeR&quot;, 1+2*radiusD),
+  slopeD=paste0(res30, &quot;_sloped&quot;, 1+2*radiusD),
+  aspect=paste0(res30, &quot;_aspect&quot;, 1+2*radiusD),
+  valleys=paste0(res30, &quot;_mvalleys&quot;),
+  summits=paste0(res30, &quot;_summits&quot;),
+  carea=paste0(res30, &quot;_carea&quot;),
+  cheight=paste0(res30, &quot;_cheight&quot;),
+  wetness=paste0(res30, &quot;_wetness&quot;),
+  strahler=paste0(res30, &quot;_strahler&quot;),
+  z2stream=paste0(res30, &quot;_z2stream&quot;)
   )
 </code></pre>
 
@@ -79,9 +79,9 @@ attach(lapply(g10, function(x) paste(x, &quot;.sgrd&quot;, sep=&quot;&quot;)))
 rsaga.d1(dem10, 2)
 rsaga.d2(dem10, 2)
 rsaga.d3(dem10, 2)
-# Converts to radians then percent, 57.29578=180/pi, degrees=radians*180/pi
+# Converts from degrees to percent, 180/pi=57.29578, degrees=radians*180/pi
 rsaga.grid.calculus(slopeD, slopeD, slope, &quot;tan(a*(1/57.29578))*100&quot;)
-# Rescales curvatures so they can be exported as UInt16 to save file size
+# Rescales curvatures so they can be rounded and exported as UInt16 to reduce file size
 rsaga.grid.calculus(cupro, cupro, cupro, &quot;10000*a&quot;)
 rsaga.grid.calculus(cucon, cucon, cucon, &quot;-10000*a&quot;)
 rsaga.grid.calculus(cumin, cumin, cumin, &quot;10000*a&quot;)
