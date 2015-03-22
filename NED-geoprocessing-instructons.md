@@ -86,7 +86,7 @@ dem30.tif &lt;- paste(pd.p, office.l, &quot;/ned30m_&quot;, office.l, &quot;.tif
 batchDEM(dem.l)
 </code></pre>
 
-<h1>Mosaic the 30-meter MLRA office mosaics into a Region office mosaic</h1>
+<h2>Mosaic the 30-meter MLRA office mosaics into a Region office mosaic</h1>
 
 <pre><code class="r, eval=FALSE">nlcd.l &lt;- list(nlcd.p)
 dst.p &lt;- &quot;D:/geodata/project_data/REGION11/nlcd30m_R11.tif&quot;
