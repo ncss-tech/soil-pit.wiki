@@ -1,5 +1,0 @@
-# Welcome to the soil-pit wiki!
-
-This repository contains R functions and workflows for processing soil data.
-
-Help files can be found by accessing the other tabs.
